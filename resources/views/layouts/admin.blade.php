@@ -24,7 +24,7 @@
             aria-hidden="true"
         ></div>
 
-        <x-sidebar variant="admin" :active="$active ?? 'dashboard'" />
+        <x-sidebar variant="admin" :active="$active ?? 'dashboard'" :pending-count="$pendingCount ?? null" />
 
         <div class="lg:pl-64">
             <header class="sticky top-0 z-20 border-b border-line bg-canvas/90 backdrop-blur">
@@ -73,5 +73,7 @@
             </main>
         </div>
     </div>
+
+    @stack('scripts')
 </body>
 </html>
