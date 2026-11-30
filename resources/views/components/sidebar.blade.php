@@ -152,7 +152,7 @@
                     {{ $variant === 'admin' ? 'admin@gadai-in.id' : 'nasabah@gadai-in.id' }}
                 </p>
             </div>
-            <a href="#" class="ml-auto rounded-lg p-1.5 text-white/60 transition hover:bg-white/10 hover:text-white" title="Keluar">
+            <a href="{{ url('/login') }}" class="ml-auto rounded-lg p-1.5 text-white/60 transition hover:bg-white/10 hover:text-white" title="Keluar">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1" />
                 </svg>
