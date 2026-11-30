@@ -259,6 +259,418 @@ $transactions = collect([
     ],
 ]);
 
+/*
+|--------------------------------------------------------------------------
+| Sesi 4 - Rute GET sementara Panel Admin (dummy data)
+|--------------------------------------------------------------------------
+| Data dummy mengikuti skema PRD bagian 7. Halaman hanya membaca data dan
+| belum menyambung ke controller/database. Area kerja tetap frontend.
+*/
+
+$adminCustomers = collect([
+    (object) [
+        'id' => 1,
+        'name' => 'Ana Nasabah',
+        'nik' => '3273012501010002',
+        'email' => 'ana@example.test',
+        'phone' => '081234567890',
+        'address' => 'Jl. Cihampelas, Kecamatan Coblong, Bandung',
+        'role' => 'customer',
+        'is_active' => true,
+        'created_at' => $today->copy()->subMonths(10)->toDateTimeString(),
+        'updated_at' => $today->copy()->subDay()->toDateTimeString(),
+        'deleted_at' => null,
+    ],
+    (object) [
+        'id' => 2,
+        'name' => 'Budi Santoso',
+        'nik' => '3273011508920003',
+        'email' => 'budi@example.test',
+        'phone' => '081298765432',
+        'address' => 'Jl. Sukajadi No. 21, Bandung',
+        'role' => 'customer',
+        'is_active' => true,
+        'created_at' => $today->copy()->subMonths(8)->toDateTimeString(),
+        'updated_at' => $today->copy()->subDays(4)->toDateTimeString(),
+        'deleted_at' => null,
+    ],
+    (object) [
+        'id' => 3,
+        'name' => 'Citra Lestari',
+        'nik' => '3273010203950004',
+        'email' => 'citra@example.test',
+        'phone' => '082112345678',
+        'address' => 'Jl. Buah Batu No. 88, Bandung',
+        'role' => 'customer',
+        'is_active' => true,
+        'created_at' => $today->copy()->subMonths(6)->toDateTimeString(),
+        'updated_at' => $today->copy()->subDays(8)->toDateTimeString(),
+        'deleted_at' => null,
+    ],
+    (object) [
+        'id' => 4,
+        'name' => 'Dedi Pratama',
+        'nik' => '3273011110900005',
+        'email' => 'dedi@example.test',
+        'phone' => '085223344556',
+        'address' => 'Jl. Kiaracondong No. 12, Bandung',
+        'role' => 'customer',
+        'is_active' => true,
+        'created_at' => $today->copy()->subMonths(5)->toDateTimeString(),
+        'updated_at' => $today->copy()->subDays(2)->toDateTimeString(),
+        'deleted_at' => null,
+    ],
+    (object) [
+        'id' => 5,
+        'name' => 'Eka Putri',
+        'nik' => '3273011807970006',
+        'email' => 'eka@example.test',
+        'phone' => '081377889900',
+        'address' => 'Jl. Dago Atas No. 45, Bandung',
+        'role' => 'customer',
+        'is_active' => true,
+        'created_at' => $today->copy()->subMonths(4)->toDateTimeString(),
+        'updated_at' => $today->copy()->subDays(3)->toDateTimeString(),
+        'deleted_at' => null,
+    ],
+    (object) [
+        'id' => 6,
+        'name' => 'Fajar Nugraha',
+        'nik' => '3273012406920007',
+        'email' => 'fajar@example.test',
+        'phone' => '081911223344',
+        'address' => 'Jl. Pasteur No. 7, Bandung',
+        'role' => 'customer',
+        'is_active' => true,
+        'created_at' => $today->copy()->subMonths(7)->toDateTimeString(),
+        'updated_at' => $today->copy()->subDays(12)->toDateTimeString(),
+        'deleted_at' => null,
+    ],
+]);
+
+$adminCustomerById = $adminCustomers->keyBy('id');
+
+$makeItemPhoto = function (int $id, int $transactionId) use ($photoPath) {
+    return (object) [
+        'id' => $id,
+        'transaction_id' => $transactionId,
+        'path' => $photoPath,
+    ];
+};
+
+$makeAdminTransaction = function (array $data) use ($adminCustomerById) {
+    $created = Carbon::parse($data['created_at']);
+    $status = $data['status'];
+    $isPending = $status === 'pending';
+    $loan = (int) $data['loan_amount'];
+    $tenor = (int) $data['tenor_months'];
+    $interest = (int) round($loan * 0.012 * $tenor);
+
+    return (object) [
+        'id' => $data['id'],
+        'code' => $data['code'],
+        'user_id' => $data['user_id'],
+        'item_category_id' => $data['category']->id,
+        'item_name' => $data['item_name'],
+        'item_description' => $data['item_description'],
+        'weight_gram' => $data['weight_gram'] ?? null,
+        'karat' => $data['karat'] ?? null,
+        'market_value' => $data['market_value'] ?? null,
+        'appraisal_value' => (int) $data['appraisal_value'],
+        'loan_amount' => $loan,
+        'tenor_months' => $tenor,
+        'interest_rate' => 1.20,
+        'interest_amount' => $interest,
+        'admin_fee' => 50000,
+        'late_fee_daily' => 0.100,
+        'total_due' => $loan + $interest,
+        'disbursed_at' => $data['disbursed_at'] ?? null,
+        'due_date' => $data['due_date'] ?? null,
+        'status' => $status,
+        'officer_note' => $data['officer_note'] ?? null,
+        'rejection_reason' => $data['rejection_reason'] ?? null,
+        'verified_by' => $isPending ? null : 2,
+        'verified_at' => $isPending ? null : Carbon::parse($data['verified_at'] ?? $created)->toDateTimeString(),
+        'created_at' => $created->toDateTimeString(),
+        'updated_at' => Carbon::parse($data['updated_at'] ?? $data['verified_at'] ?? $data['created_at'])->toDateTimeString(),
+        'category' => $data['category'],
+        'user' => $adminCustomerById[$data['user_id']],
+        'photos' => collect($data['photos'] ?? []),
+        'payments' => collect($data['payments'] ?? []),
+    ];
+};
+
+$adminTransactions = collect([
+    $makeAdminTransaction([
+        'id' => 101,
+        'code' => 'GDI-'.$today->copy()->format('Ymd').'-0101',
+        'user_id' => 1,
+        'category' => $emasPerhiasan,
+        'item_name' => 'Gelang Emas 22K',
+        'item_description' => 'Gelang emas 22 karat model rantai, kondisi mulus, kelengkapan surat pembelian. Barang akan diserahkan ke kantor setelah pengajuan disetujui.',
+        'weight_gram' => 5.00,
+        'karat' => 22,
+        'appraisal_value' => 5500000,
+        'loan_amount' => 4500000,
+        'tenor_months' => 3,
+        'status' => 'pending',
+        'created_at' => $today->copy()->toDateTimeString(),
+        'photos' => [
+            $makeItemPhoto(1001, 101),
+            $makeItemPhoto(1002, 101),
+            $makeItemPhoto(1003, 101),
+        ],
+    ]),
+    $makeAdminTransaction([
+        'id' => 102,
+        'code' => 'GDI-'.$today->copy()->subDay()->format('Ymd').'-0102',
+        'user_id' => 2,
+        'category' => $elektronik,
+        'item_name' => 'Laptop ThinkPad T14',
+        'item_description' => 'Laptop Lenovo ThinkPad T14 Gen 3, RAM 16 GB, SSD 512 GB, kondisi normal, charger dan tas original tersedia.',
+        'market_value' => 7500000,
+        'appraisal_value' => 5250000,
+        'loan_amount' => 3500000,
+        'tenor_months' => 2,
+        'status' => 'pending',
+        'created_at' => $today->copy()->subDay()->toDateTimeString(),
+    ]),
+    $makeAdminTransaction([
+        'id' => 103,
+        'code' => 'GDI-'.$today->copy()->subDays(2)->format('Ymd').'-0103',
+        'user_id' => 3,
+        'category' => $logamMulia,
+        'item_name' => 'Logam Mulia Antam 10 gram',
+        'item_description' => 'Emas batangan Antam 10 gram dengan sertifikat dan kemasan lengkap. Kondisi mulus, belum pernah dipakai.',
+        'weight_gram' => 10.00,
+        'karat' => 24,
+        'appraisal_value' => 12000000,
+        'loan_amount' => 9000000,
+        'tenor_months' => 3,
+        'status' => 'pending',
+        'created_at' => $today->copy()->subDays(2)->toDateTimeString(),
+        'photos' => [$makeItemPhoto(1004, 103)],
+    ]),
+    $makeAdminTransaction([
+        'id' => 104,
+        'code' => 'GDI-'.$today->copy()->subDays(3)->format('Ymd').'-0104',
+        'user_id' => 4,
+        'category' => $kendaraan,
+        'item_name' => 'Motor Honda Vario 160',
+        'item_description' => 'Honda Vario 160 tahun 2023, kondisi terawat, STNK dan BPKB lengkap. Pajak hidup.',
+        'market_value' => 18000000,
+        'appraisal_value' => 12600000,
+        'loan_amount' => 7500000,
+        'tenor_months' => 4,
+        'status' => 'pending',
+        'created_at' => $today->copy()->subDays(3)->toDateTimeString(),
+    ]),
+    $makeAdminTransaction([
+        'id' => 105,
+        'code' => 'GDI-'.$today->copy()->subDays(4)->format('Ymd').'-0105',
+        'user_id' => 5,
+        'category' => $elektronik,
+        'item_name' => 'Jam Tangan Seiko 5',
+        'item_description' => 'Jam tangan Seiko 5 Sports automatic, kondisi 90%, box dan kartu garansi tersedia.',
+        'market_value' => 2800000,
+        'appraisal_value' => 1960000,
+        'loan_amount' => 1200000,
+        'tenor_months' => 2,
+        'status' => 'pending',
+        'created_at' => $today->copy()->subDays(4)->toDateTimeString(),
+    ]),
+    $makeAdminTransaction([
+        'id' => 106,
+        'code' => 'GDI-'.$today->copy()->subDays(20)->format('Ymd').'-0106',
+        'user_id' => 6,
+        'category' => $emasPerhiasan,
+        'item_name' => 'Kalung Emas 22K',
+        'item_description' => 'Kalung emas 22 karat model rantai singapur, kondisi baik tanpa kerusakan.',
+        'weight_gram' => 8.00,
+        'karat' => 22,
+        'appraisal_value' => 8800000,
+        'loan_amount' => 7000000,
+        'tenor_months' => 3,
+        'status' => 'active',
+        'created_at' => $today->copy()->subDays(20)->toDateTimeString(),
+        'disbursed_at' => $today->copy()->subDays(19)->toDateString(),
+        'due_date' => $today->copy()->addDays(71)->toDateString(),
+        'verified_at' => $today->copy()->subDays(19)->toDateTimeString(),
+        'officer_note' => 'Barang sudah diverifikasi fisik dan disimpan di kantor.',
+        'photos' => [$makeItemPhoto(1005, 106)],
+        'payments' => [
+            $makePayment(101, 106, 'PAY-'.$today->copy()->subDays(10)->format('Ymd').'-0101', $today->copy()->subDays(10)->toDateString(), 1500000, 'cash', 'Angsuran pertama.'),
+        ],
+    ]),
+    $makeAdminTransaction([
+        'id' => 107,
+        'code' => 'GDI-'.$today->copy()->subDays(55)->format('Ymd').'-0107',
+        'user_id' => 1,
+        'category' => $logamMulia,
+        'item_name' => 'Logam Mulia Antam 10 gram',
+        'item_description' => 'Emas batangan Antam 10 gram bersertifikat, disimpan dalam safe deposit box.',
+        'weight_gram' => 10.00,
+        'karat' => 24,
+        'appraisal_value' => 12000000,
+        'loan_amount' => 8000000,
+        'tenor_months' => 2,
+        'status' => 'active',
+        'created_at' => $today->copy()->subDays(55)->toDateTimeString(),
+        'disbursed_at' => $today->copy()->subDays(54)->toDateString(),
+        'due_date' => $today->copy()->addDays(6)->toDateString(),
+        'verified_at' => $today->copy()->subDays(54)->toDateTimeString(),
+        'officer_note' => 'Pengajuan disetujui dengan taksiran final sesuai harga emas hari ini.',
+        'payments' => [
+            $makePayment(102, 107, 'PAY-'.$today->copy()->subDays(30)->format('Ymd').'-0102', $today->copy()->subDays(30)->toDateString(), 2000000, 'transfer', 'Angsuran pertama.'),
+            $makePayment(103, 107, 'PAY-'.$today->copy()->subDays(5)->format('Ymd').'-0103', $today->copy()->subDays(5)->toDateString(), 500000, 'cash', 'Angsuran kedua.'),
+        ],
+    ]),
+    $makeAdminTransaction([
+        'id' => 108,
+        'code' => 'GDI-'.$today->copy()->subDays(70)->format('Ymd').'-0108',
+        'user_id' => 2,
+        'category' => $elektronik,
+        'item_name' => 'Kamera Canon EOS 700D',
+        'item_description' => 'Kamera DSLR Canon EOS 700D dengan lensa kit 18-55mm, kondisi baik, shutter count rendah.',
+        'market_value' => 5000000,
+        'appraisal_value' => 3500000,
+        'loan_amount' => 2000000,
+        'tenor_months' => 5,
+        'status' => 'active',
+        'created_at' => $today->copy()->subDays(70)->toDateTimeString(),
+        'disbursed_at' => $today->copy()->subDays(69)->toDateString(),
+        'due_date' => $today->copy()->addDays(81)->toDateString(),
+        'verified_at' => $today->copy()->subDays(69)->toDateTimeString(),
+        'payments' => [
+            $makePayment(104, 108, 'PAY-'.$today->copy()->subDays(20)->format('Ymd').'-0104', $today->copy()->subDays(20)->toDateString(), 500000, 'cash', 'Angsuran pertama.'),
+        ],
+    ]),
+    $makeAdminTransaction([
+        'id' => 109,
+        'code' => 'GDI-'.$today->copy()->subDays(71)->format('Ymd').'-0109',
+        'user_id' => 3,
+        'category' => $kendaraan,
+        'item_name' => 'Motor Yamaha NMAX 155',
+        'item_description' => 'Yamaha NMAX 155 tahun 2022, kondisi mesin normal, kelengkapan surat lengkap.',
+        'market_value' => 20000000,
+        'appraisal_value' => 14000000,
+        'loan_amount' => 9000000,
+        'tenor_months' => 2,
+        'status' => 'overdue',
+        'created_at' => $today->copy()->subDays(71)->toDateTimeString(),
+        'disbursed_at' => $today->copy()->subDays(70)->toDateString(),
+        'due_date' => $today->copy()->subDays(10)->toDateString(),
+        'verified_at' => $today->copy()->subDays(70)->toDateTimeString(),
+        'officer_note' => 'Nasabah sudah dihubungi terkait jatuh tempo.',
+        'payments' => [
+            $makePayment(105, 109, 'PAY-'.$today->copy()->subDays(15)->format('Ymd').'-0105', $today->copy()->subDays(15)->toDateString(), 1000000, 'transfer', 'Pembayaran sebagian.', 25000),
+        ],
+    ]),
+    $makeAdminTransaction([
+        'id' => 110,
+        'code' => 'GDI-'.$today->copy()->subDays(110)->format('Ymd').'-0110',
+        'user_id' => 4,
+        'category' => $emasPerhiasan,
+        'item_name' => 'Cincin Emas 24K',
+        'item_description' => 'Cincin emas 24 karat seberat 10 gram, kondisi baik, sudah dilunasi.',
+        'weight_gram' => 10.00,
+        'karat' => 24,
+        'appraisal_value' => 11000000,
+        'loan_amount' => 8000000,
+        'tenor_months' => 3,
+        'status' => 'completed',
+        'created_at' => $today->copy()->subDays(110)->toDateTimeString(),
+        'disbursed_at' => $today->copy()->subDays(109)->toDateString(),
+        'due_date' => $today->copy()->subDays(19)->toDateString(),
+        'verified_at' => $today->copy()->subDays(109)->toDateTimeString(),
+        'officer_note' => 'Pinjaman sudah dilunasi, barang telah diambil nasabah.',
+        'payments' => [
+            $makePayment(106, 110, 'PAY-'.$today->copy()->subDays(20)->format('Ymd').'-0106', $today->copy()->subDays(20)->toDateString(), 8288000, 'transfer', 'Pelunasan penuh.'),
+        ],
+    ]),
+    $makeAdminTransaction([
+        'id' => 111,
+        'code' => 'GDI-'.$today->copy()->subDays(50)->format('Ymd').'-0111',
+        'user_id' => 5,
+        'category' => $elektronik,
+        'item_name' => 'Laptop Asus Vivobook',
+        'item_description' => 'Laptop Asus Vivobook 14, RAM 8 GB, SSD 256 GB. Kondisi baik.',
+        'market_value' => 4000000,
+        'appraisal_value' => 2800000,
+        'loan_amount' => 2500000,
+        'tenor_months' => 2,
+        'status' => 'rejected',
+        'created_at' => $today->copy()->subDays(50)->toDateTimeString(),
+        'verified_at' => $today->copy()->subDays(49)->toDateTimeString(),
+        'rejection_reason' => 'Nilai taksiran di bawah nominal pinjaman yang diminta. Silakan ajukan nominal maksimal Rp 1.960.000.',
+    ]),
+    $makeAdminTransaction([
+        'id' => 112,
+        'code' => 'GDI-'.$today->copy()->subDays(150)->format('Ymd').'-0112',
+        'user_id' => 6,
+        'category' => $logamMulia,
+        'item_name' => 'Logam Mulia Antam 5 gram',
+        'item_description' => 'Emas batangan Antam 5 gram dengan sertifikat, sudah dilunasi.',
+        'weight_gram' => 5.00,
+        'karat' => 24,
+        'appraisal_value' => 6000000,
+        'loan_amount' => 5000000,
+        'tenor_months' => 6,
+        'status' => 'completed',
+        'created_at' => $today->copy()->subDays(150)->toDateTimeString(),
+        'disbursed_at' => $today->copy()->subDays(149)->toDateString(),
+        'due_date' => $today->copy()->subDays(31)->toDateString(),
+        'verified_at' => $today->copy()->subDays(149)->toDateTimeString(),
+        'officer_note' => 'Pelunasan diterima, barang sudah diambil.',
+        'payments' => [
+            $makePayment(107, 112, 'PAY-'.$today->copy()->subDays(32)->format('Ymd').'-0107', $today->copy()->subDays(32)->toDateString(), 5360000, 'transfer', 'Pelunasan penuh.'),
+        ],
+    ]),
+]);
+
+$adminTransactions->each(function ($transaction) use ($today) {
+    $transaction->paid_total = $transaction->payments->sum('amount');
+    $daysLate = 0;
+
+    if (in_array($transaction->status, ['active', 'overdue'], true)
+        && $transaction->due_date
+        && $today->greaterThan(Carbon::parse($transaction->due_date)->startOfDay())) {
+        $daysLate = min(30, (int) Carbon::parse($transaction->due_date)->startOfDay()->diffInDays($today));
+    }
+
+    $transaction->days_late = $daysLate;
+    $transaction->late_fee_running = (int) round($transaction->total_due * ((float) $transaction->late_fee_daily / 100) * $daysLate);
+    $transaction->remaining = max($transaction->total_due + $transaction->late_fee_running - $transaction->paid_total, 0);
+});
+
+$adminPayments = $adminTransactions
+    ->flatMap(fn ($transaction) => $transaction->payments->map(function ($payment) use ($transaction) {
+        $payment->transaction = $transaction;
+        $payment->customer = $transaction->user;
+
+        return $payment;
+    }))
+    ->sortByDesc('paid_at')
+    ->values();
+
+$pendingCount = $adminTransactions->where('status', 'pending')->count();
+
+$paymentTransactions = $adminTransactions
+    ->whereIn('status', ['active', 'overdue'])
+    ->map(fn ($transaction) => [
+        'code' => $transaction->code,
+        'customer' => $transaction->user->name,
+        'item' => $transaction->item_name,
+        'total_due' => $transaction->total_due,
+        'late_fee' => $transaction->late_fee_running,
+        'paid' => $transaction->paid_total,
+        'remaining' => $transaction->remaining,
+        'status' => $transaction->status,
+        'due_date' => $transaction->due_date,
+    ])
+    ->values()
+    ->all();
+
 Route::get('/dashboard', function () use ($user, $transactions) {
     $activeTransactions = $transactions->whereIn('status', ['active', 'overdue']);
     $nearestDue = $activeTransactions
@@ -318,6 +730,92 @@ Route::get('/profil', function () use ($user) {
         'active' => 'profile',
     ]);
 })->name('customer.profile');
+
+Route::get('/admin/login', function () {
+    return view('admin.auth.login');
+})->name('admin.login');
+
+Route::get('/admin/dashboard', function () use ($adminCustomers, $adminTransactions, $adminPayments, $pendingCount) {
+    $monthNames = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    $chartMonths = collect(range(5, 0))->map(fn ($offset) => now()->startOfMonth()->subMonths($offset));
+
+    $chartLabels = $chartMonths
+        ->map(fn ($month) => $monthNames[(int) $month->format('n')].' '.$month->format('Y'))
+        ->all();
+
+    $chartCounts = $chartMonths
+        ->map(function ($month) use ($adminTransactions) {
+            $start = $month->copy()->startOfMonth();
+            $end = $month->copy()->endOfMonth();
+
+            return $adminTransactions
+                ->filter(fn ($transaction) => Carbon::parse($transaction->created_at)->between($start, $end))
+                ->count();
+        })
+        ->all();
+
+    $totalRevenue = $adminTransactions
+        ->whereIn('status', ['active', 'overdue', 'completed'])
+        ->sum(fn ($transaction) => $transaction->interest_amount + $transaction->admin_fee)
+        + $adminPayments->sum('late_fee');
+
+    $recentPending = $adminTransactions
+        ->where('status', 'pending')
+        ->sortByDesc('created_at')
+        ->take(5)
+        ->values();
+
+    return view('admin.dashboard', [
+        'totalCustomers' => $adminCustomers->count(),
+        'totalTransactions' => $adminTransactions->count(),
+        'totalRevenue' => $totalRevenue,
+        'chartLabels' => $chartLabels,
+        'chartCounts' => $chartCounts,
+        'recentPending' => $recentPending,
+        'active' => 'dashboard',
+        'pendingCount' => $pendingCount,
+    ]);
+})->name('admin.dashboard');
+
+Route::get('/admin/transaksi', function () use ($adminTransactions, $adminCustomers, $categories, $pendingCount) {
+    return view('admin.transactions.index', [
+        'transactions' => $adminTransactions->sortByDesc('created_at')->values(),
+        'customers' => $adminCustomers,
+        'categories' => $categories,
+        'active' => 'transactions',
+        'pendingCount' => $pendingCount,
+    ]);
+})->name('admin.transactions.index');
+
+Route::get('/admin/transaksi/{code}', function (string $code) use ($adminTransactions, $pendingCount) {
+    $transaction = $adminTransactions->firstWhere('code', $code);
+
+    abort_unless($transaction, 404);
+
+    $paidTotal = $transaction->payments->sum('amount');
+    $remaining = max($transaction->total_due + $transaction->late_fee_running - $paidTotal, 0);
+    $ltvLimit = (int) round($transaction->appraisal_value * ((float) $transaction->category->ltv_percent / 100));
+
+    return view('admin.transactions.show', [
+        'transaction' => $transaction,
+        'paidTotal' => $paidTotal,
+        'remaining' => $remaining,
+        'ltvLimit' => $ltvLimit,
+        'active' => 'transactions',
+        'pendingCount' => $pendingCount,
+    ]);
+})->name('admin.transactions.show');
+
+Route::get('/admin/pembayaran', function () use ($adminPayments, $paymentTransactions, $pendingCount) {
+    return view('admin.payments.index', [
+        'payments' => $adminPayments,
+        'paymentTransactions' => $paymentTransactions,
+        'totalCollected' => $adminPayments->sum('amount'),
+        'totalLateFee' => $adminPayments->sum('late_fee'),
+        'active' => 'payments',
+        'pendingCount' => $pendingCount,
+    ]);
+})->name('admin.payments.index');
 
 Route::get('/dev/components', function () {
     return view('dev.components');
