@@ -817,6 +817,156 @@ Route::get('/admin/pembayaran', function () use ($adminPayments, $paymentTransac
     ]);
 })->name('admin.payments.index');
 
+/*
+|--------------------------------------------------------------------------
+| Sesi 5 - Rute GET sementara Admin Lanjutan, Template PDF & Navigasi
+|--------------------------------------------------------------------------
+| Data dummy mengikuti skema PRD bagian 7. Halaman hanya membaca data dan
+| belum menyambung ke controller/database. Area kerja tetap frontend.
+*/
+
+$adminOfficers = collect([
+    (object) [
+        'id' => 2,
+        'name' => 'Petugas Gadai',
+        'nik' => null,
+        'email' => 'petugas@gadai-in.id',
+        'phone' => '081200001111',
+        'address' => 'Kantor Pusat, Jl. Asia Afrika No. 1, Bandung',
+        'role' => 'officer',
+        'is_active' => true,
+        'created_at' => $today->copy()->subMonths(11)->toDateTimeString(),
+        'updated_at' => $today->copy()->subDays(3)->toDateTimeString(),
+    ],
+    (object) [
+        'id' => 3,
+        'name' => 'Rina Wulandari',
+        'nik' => '3273010101900008',
+        'email' => 'rina@gadai-in.id',
+        'phone' => '081377665544',
+        'address' => 'Kantor Cabang Dago, Bandung',
+        'role' => 'officer',
+        'is_active' => true,
+        'created_at' => $today->copy()->subMonths(7)->toDateTimeString(),
+        'updated_at' => $today->copy()->subDays(9)->toDateTimeString(),
+    ],
+    (object) [
+        'id' => 4,
+        'name' => 'Hendra Kusuma',
+        'nik' => '3273010505880009',
+        'email' => 'hendra@gadai-in.id',
+        'phone' => '082199887766',
+        'address' => 'Kantor Cabang Buah Batu, Bandung',
+        'role' => 'officer',
+        'is_active' => false,
+        'created_at' => $today->copy()->subMonths(9)->toDateTimeString(),
+        'updated_at' => $today->copy()->subMonths(2)->toDateTimeString(),
+    ],
+    (object) [
+        'id' => 5,
+        'name' => 'Sari Dewi',
+        'nik' => '3273010203950010',
+        'email' => 'sari@gadai-in.id',
+        'phone' => '085211223344',
+        'address' => 'Kantor Pusat, Jl. Asia Afrika No. 1, Bandung',
+        'role' => 'admin',
+        'is_active' => true,
+        'created_at' => $today->copy()->subMonths(10)->toDateTimeString(),
+        'updated_at' => $today->copy()->subDays(5)->toDateTimeString(),
+    ],
+]);
+
+$adminSettings = (object) [
+    'gold_price_per_gram' => 1200000,
+    'interest_rate_monthly' => 1.20,
+    'admin_fee' => 50000,
+    'late_fee_daily' => 0.100,
+];
+
+$reportRows = $adminTransactions
+    ->whereIn('status', ['active', 'overdue', 'completed', 'rejected'])
+    ->sortByDesc('created_at')
+    ->values()
+    ->map(function ($transaction) {
+        return (object) [
+            'date' => $transaction->created_at,
+            'code' => $transaction->code,
+            'customer' => $transaction->user->name,
+            'item' => $transaction->item_name,
+            'loan_amount' => $transaction->loan_amount,
+            'interest_amount' => $transaction->interest_amount,
+            'late_fee' => $transaction->late_fee_running,
+            'paid' => $transaction->paid_total,
+            'status' => $transaction->status,
+        ];
+    });
+
+$reportTotals = (object) [
+    'loan_amount' => $reportRows->sum('loan_amount'),
+    'interest_amount' => $reportRows->sum('interest_amount'),
+    'late_fee' => $reportRows->sum('late_fee'),
+    'paid' => $reportRows->sum('paid'),
+];
+$reportPeriod = (object) [
+    'from' => $today->copy()->subDays(30)->toDateString(),
+    'to' => $today->copy()->toDateString(),
+    'printed_at' => now()->toDateTimeString(),
+];
+
+$pdfPayment = $adminPayments->first();
+
+Route::get('/admin/pelanggan', function () use ($adminCustomers, $pendingCount) {
+    return view('admin.customers.index', [
+        'customers' => $adminCustomers,
+        'active' => 'customers',
+        'pendingCount' => $pendingCount,
+    ]);
+})->name('admin.customers.index');
+
+Route::get('/admin/laporan', function () use ($reportRows, $reportTotals, $reportPeriod, $pendingCount) {
+    return view('admin.reports.index', [
+        'rows' => $reportRows,
+        'totals' => $reportTotals,
+        'period' => $reportPeriod,
+        'active' => 'reports',
+        'pendingCount' => $pendingCount,
+    ]);
+})->name('admin.reports.index');
+
+Route::get('/admin/pengaturan', function () use ($adminSettings, $categories, $pendingCount) {
+    return view('admin.settings.index', [
+        'settings' => $adminSettings,
+        'categories' => $categories,
+        'active' => 'settings',
+        'pendingCount' => $pendingCount,
+    ]);
+})->name('admin.settings.index');
+
+Route::get('/admin/petugas', function () use ($adminOfficers, $pendingCount) {
+    return view('admin.officers.index', [
+        'officers' => $adminOfficers,
+        'active' => 'officers',
+        'pendingCount' => $pendingCount,
+    ]);
+})->name('admin.officers.index');
+
+Route::get('/dev/pdf/report', function () use ($reportRows, $reportTotals, $reportPeriod) {
+    return view('pdf.report', [
+        'rows' => $reportRows,
+        'totals' => $reportTotals,
+        'period' => $reportPeriod,
+    ]);
+})->name('dev.pdf.report');
+
+Route::get('/dev/pdf/receipt', function () use ($pdfPayment, $adminSettings) {
+    return view('pdf.receipt', [
+        'payment' => $pdfPayment,
+        'transaction' => $pdfPayment->transaction,
+        'customer' => $pdfPayment->customer,
+        'settings' => $adminSettings,
+    ]);
+})->name('dev.pdf.receipt');
+
 Route::get('/dev/components', function () {
     return view('dev.components');
 })->name('dev.components');
