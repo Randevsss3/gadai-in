@@ -111,9 +111,9 @@
                 <div>
                     <h2 class="font-display text-sm font-semibold text-white">Layanan</h2>
                     <ul class="mt-4 space-y-2.5 font-sans text-sm text-white/65">
-                        <li><a href="{{ url('/#' ) }}" class="transition hover:text-brand-yellow">Gadai Emas</a></li>
-                        <li><a href="{{ url('/#' ) }}" class="transition hover:text-brand-yellow">Gadai Elektronik</a></li>
-                        <li><a href="{{ url('/#' ) }}" class="transition hover:text-brand-yellow">Gadai Kendaraan</a></li>
+                        <li><a href="{{ url('/simulasi') }}" class="transition hover:text-brand-yellow">Gadai Emas</a></li>
+                        <li><a href="{{ url('/simulasi') }}" class="transition hover:text-brand-yellow">Gadai Elektronik</a></li>
+                        <li><a href="{{ url('/simulasi') }}" class="transition hover:text-brand-yellow">Gadai Kendaraan</a></li>
                         <li><a href="{{ url('/register') }}" class="transition hover:text-brand-yellow">Daftar Nasabah</a></li>
                     </ul>
                 </div>
@@ -148,8 +148,8 @@
                 <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 font-sans text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
                     <p>&copy; {{ date('Y') }} Gadai-In. Seluruh hak cipta dilindungi.</p>
                     <div class="flex items-center gap-4">
-                        <a href="{{ url('/#' ) }}" class="transition hover:text-brand-yellow">Kebijakan Privasi</a>
-                        <a href="{{ url('/#' ) }}" class="transition hover:text-brand-yellow">Syarat &amp; Ketentuan</a>
+                        <a href="{{ url('/') }}#cara-kerja" class="transition hover:text-brand-yellow">Kebijakan Privasi</a>
+                        <a href="{{ url('/') }}#cara-kerja" class="transition hover:text-brand-yellow">Syarat &amp; Ketentuan</a>
                     </div>
                 </div>
             </div>
