@@ -95,7 +95,7 @@
                                 <input id="remember" name="remember" type="checkbox" class="h-4 w-4 rounded border-line text-brand-navy focus:ring-brand-navy/30">
                                 Ingat saya
                             </label>
-                            <a href="#" class="font-sans text-sm font-semibold text-brand-navy transition hover:text-brand-orange">
+                            <a href="{{ route('password.request') }}" class="font-sans text-sm font-semibold text-brand-navy transition hover:text-brand-orange">
                                 Lupa password?
                             </a>
                         </div>
