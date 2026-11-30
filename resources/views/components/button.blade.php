@@ -12,6 +12,8 @@
         'outline' => 'border border-line bg-surface text-brand-navy hover:border-brand-navy/30 hover:bg-canvas focus-visible:ring-brand-navy/20',
         'ghost' => 'text-brand-navy hover:bg-brand-navy/5 focus-visible:ring-brand-navy/20',
         'danger' => 'bg-red-600 text-white shadow-sm hover:bg-red-700 focus-visible:ring-red-500/40',
+        'coral' => 'bg-red-500 text-white shadow-sm hover:bg-red-600 focus-visible:ring-red-500/40',
+        'emerald' => 'bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 focus-visible:ring-emerald-500/40',
         'yellow' => 'bg-brand-yellow text-ink shadow-sm hover:bg-yellow-400 focus-visible:ring-brand-yellow/50',
     ];
 
