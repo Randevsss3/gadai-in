@@ -3,9 +3,10 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::view('/', 'public.home')->name('home');
+Route::view('/simulasi', 'public.simulation')->name('simulation');
+Route::view('/login', 'auth.login')->name('login.form');
+Route::view('/register', 'auth.register')->name('register.form');
 
 Route::get('/dev/components', function () {
     return view('dev.components');
