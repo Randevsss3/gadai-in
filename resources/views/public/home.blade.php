@@ -10,10 +10,10 @@
 
         <div class="relative mx-auto grid max-w-7xl gap-14 px-4 pb-24 pt-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:pb-32 lg:pt-20">
             <div>
-                <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-sans text-xs font-semibold text-white/80">
+                <!-- <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-sans text-xs font-semibold text-white/80">
                     <span class="h-2 w-2 rounded-full bg-brand-yellow"></span>
-                    Gadai online tanpa antre
-                </span>
+                    Layanan gadai resmi di outlet kami
+                </span> -->
 
                 <h1 class="mt-6 max-w-2xl font-display text-4xl font-bold leading-[1.12] tracking-tight text-[#F4F6FF] sm:text-5xl xl:text-[3.4rem]">
                     Solusi Cepat, <span class="text-brand-yellow">Aman</span> dan <span class="text-brand-yellow">Terpercaya</span>
