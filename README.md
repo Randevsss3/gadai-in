@@ -1,58 +1,162 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gadai-In — Sistem Operasional Gadai Outlet
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Gadai-In** adalah aplikasi web berbasis **Laravel** untuk proyek mata kuliah Web Framework. Aplikasi ini terdiri dari **Company Profile + Contact Us** untuk pengunjung/nasabah serta **Panel Admin** untuk operasional dan monitoring gadai di outlet.
 
-## About Laravel
+> **Catatan Branch GitHub:**
+> - `main` — Versi **Outlet Sederhana** (aktif dikerjakan saat ini).
+> - `archive/full-portal` — Arsip versi lengkap (dengan Portal Nasabah & Simulasi mandiri).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Alur Operasional
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Nasabah tetap datang langsung ke outlet membawa KTP & barang jaminan serta mengisi formulir fisik. Web Laravel berperan sebagai sistem pencatatan, taksiran, penerbitan Surat Gadai, dan monitoring jatuh tempo oleh Admin.
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```mermaid
+flowchart TD
+    A([Start]) --> B[Terima berkas dari nasabah di outlet]
+    B --> C[Admin input data nasabah ke sistem]
+    C --> D[Taksir barang]
+    D --> E{Taksiran disetujui?}
+    E -- Tidak --> Z([Selesai])
+    E -- Ya --> F[Buat Surat Gadai PDF]
+    F --> G[Cairkan dana]
+    G --> H[Simpan barang di brankas]
+    H --> I{Pantau jatuh tempo}
+    I -- Lunas --> J[Kembalikan barang] --> Z
+    I -- Tidak lunas --> K[Siap Lelang / Blacklist] --> Z
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Tech Stack
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- **Backend:** Laravel 13 (PHP 8.3+)
+- **Frontend:** Laravel Blade + Alpine.js + Tailwind CSS v3 (Vite)
+- **Grafik:** Chart.js (Dashboard Admin)
+- **PDF (Rencana Backend):** `barryvdh/laravel-dompdf` (Surat Gadai, Bukti Pembayaran, Laporan)
+- **Database:** SQLite / MySQL / PostgreSQL
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Cara Menjalankan di Lokal
 
-## Security Vulnerabilities
+```bash
+# 1. Clone repo & masuk ke folder proyek
+git clone https://github.com/Randevsss3/gadai-in.git
+cd gadai-in
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 2. Install dependency PHP & Node.js
+composer install
+npm install
 
-## License
+# 3. Setup environment
+cp .env.example .env
+php artisan key:generate
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# 4. Build aset frontend (atau gunakan `npm run dev` saat ngoding)
+npm run build
+
+# 5. Jalankan server lokal
+php artisan serve
+```
+
+Buka browser di `http://127.0.0.1:8000`.
+
+> Saat ini seluruh halaman frontend sudah siap dan masih menggunakan **dummy data** di `routes/web.php` agar tim backend bisa langsung menyambungkannya ke Model, Controller, dan Database.
+
+---
+
+## Daftar Halaman yang Tersedia
+
+### 1. Halaman Publik
+| URL | Halaman | Keterangan |
+|---|---|---|
+| `/` | Landing Page | Company profile, keunggulan outlet, 4 langkah alur gadai, kategori barang, ringkasan bunga, FAQ, dan bagian **Contact Us** (WhatsApp & form pesan ke admin). Tautan Portal Admin tersedia di footer. |
+
+### 2. Panel Admin
+| URL | Halaman | Keterangan |
+|---|---|---|
+| `/admin/login` | Login Admin | Halaman masuk khusus admin (`/login` otomatis redirect ke sini). |
+| `/admin/dashboard` | Dashboard Admin | Ringkasan total pelanggan, total transaksi, pendapatan, grafik tren 6 bulan, & tabel transaksi perlu perhatian (`pending` / `overdue`). |
+| `/admin/pelanggan` | Manajemen Pelanggan | Cari, tambah, edit data nasabah, status **Blacklist**, dan soft delete. |
+| `/admin/transaksi` | Manajemen Transaksi | Input transaksi gadai baru dari berkas outlet, filter status, dan pencarian. |
+| `/admin/transaksi/{code}` | Detail & Taksiran | Form taksiran final + **kode brankas**, tombol Setujui/Tolak, cetak **Surat Gadai PDF**, dan tombol **Tandai Siap Lelang** untuk pinjaman jatuh tempo. |
+| `/admin/pembayaran` | Pembayaran Angsuran | Catat pembayaran tunai/transfer, hitung sisa tagihan & denda berjalan, serta cetak bukti pembayaran PDF. |
+| `/admin/laporan` | Laporan Transaksi | Filter berdasarkan tanggal & status, total kumulatif, dan tombol cetak laporan PDF. |
+
+### 3. Preview PDF & UI Kit (Sementara / Dev)
+| URL | Halaman |
+|---|---|
+| `/dev/pdf/pawn-letter` | Preview template PDF **Surat Bukti Gadai** |
+| `/dev/pdf/receipt` | Preview template PDF **Bukti Pembayaran** |
+| `/dev/pdf/report` | Preview template PDF **Laporan Transaksi** |
+| `/dev/components` | Preview Blade Components & UI Kit |
+
+---
+
+## Daftar Endpoint / API yang Harus Dibuat Tim Backend
+
+> **Catatan:** Karena frontend memakai **Laravel Blade**, tim backend cukup membuat **Controller Web Laravel** (`routes/web.php` + session auth). Jika dibutuhkan dalam bentuk **REST API JSON** (`routes/api.php`), struktur endpoint-nya sama persis dengan tabel di bawah ini.
+
+### 1. Autentikasi Admin
+| Method | Endpoint | Tugas Backend |
+|---|---|---|
+| `POST` | `/admin/login` | Validasi email & password terhadap tabel `users`, mulai session login |
+| `POST` | `/admin/logout` | Akhiri session admin dan redirect ke `/admin/login` |
+
+### 2. Dashboard (`DashboardController`)
+| Method | Endpoint | Tugas Backend |
+|---|---|---|
+| `GET` | `/admin/dashboard` | Hitung total pelanggan, total transaksi, total pendapatan (bunga + biaya admin + denda), data tren transaksi 6 bulan terakhir, & daftar transaksi `pending` / `overdue` |
+
+### 3. Manajemen Pelanggan (`CustomerController`)
+| Method | Endpoint | Tugas Backend |
+|---|---|---|
+| `GET` | `/admin/pelanggan` | Ambil daftar pelanggan + pencarian (nama, NIK, no. HP) & paginasi |
+| `POST` | `/admin/pelanggan` | Simpan data pelanggan baru (validasi NIK 16 digit unik) |
+| `PUT` | `/admin/pelanggan/{id}` | Perbarui data pelanggan & status `is_blacklisted` |
+| `DELETE` | `/admin/pelanggan/{id}` | Soft delete pelanggan *(tolak jika masih memiliki transaksi `active` atau `overdue`)* |
+
+### 4. Transaksi & Taksiran (`TransactionController`)
+| Method | Endpoint | Tugas Backend |
+|---|---|---|
+| `GET` | `/admin/transaksi` | Ambil daftar transaksi + pencarian & filter status (`pending`, `active`, `overdue`, `auction`, `completed`, `rejected`) |
+| `POST` | `/admin/transaksi` | Simpan transaksi gadai baru *(tolak jika nasabah berstatus blacklist)*, generate kode `GDI-YYYYMMDD-XXXX` |
+| `GET` | `/admin/transaksi/{code}` | Tampilkan detail transaksi, foto barang, total dibayar, denda berjalan, dan sisa tagihan |
+| `POST` | `/admin/transaksi/{code}/approve` | **Setujui Taksiran:** simpan taksiran final, nominal pinjaman, **kode brankas (`vault_code`)**, hitung bunga & jatuh tempo, ubah status menjadi `active` |
+| `POST` | `/admin/transaksi/{code}/reject` | **Tolak Taksiran:** simpan `rejection_reason`, ubah status menjadi `rejected` |
+| `POST` | `/admin/transaksi/{code}/auction` | **Tindak Lanjut Tidak Lunas:** ubah status `overdue` menjadi `auction` (**Siap Lelang**) + opsional tandai nasabah blacklist |
+| `GET` | `/admin/transaksi/{code}/surat-gadai` | Generate & download PDF **Surat Bukti Gadai** (`resources/views/pdf/pawn-letter.blade.php`) |
+
+### 5. Pembayaran & Pelunasan (`PaymentController`)
+| Method | Endpoint | Tugas Backend |
+|---|---|---|
+| `GET` | `/admin/pembayaran` | Ambil riwayat pembayaran + daftar transaksi `active` / `overdue` yang masih memiliki sisa tagihan |
+| `POST` | `/admin/pembayaran` | Catat pembayaran (`PAY-YYYYMMDD-XXXX`), hitung denda jika telat, & **otomatis ubah status transaksi menjadi `completed` (Lunas)** jika sisa tagihan = 0 |
+| `GET` | `/admin/pembayaran/{code}/receipt` | Generate & download PDF **Bukti Pembayaran** (`resources/views/pdf/receipt.blade.php`) |
+
+### 6. Laporan (`ReportController`)
+| Method | Endpoint | Tugas Backend |
+|---|---|---|
+| `GET` | `/admin/laporan` | Ambil rekap transaksi berdasarkan filter tanggal (`from`, `to`) & `status` beserta total kumulatif |
+| `GET` | `/admin/laporan/pdf` | Generate & download PDF **Laporan Transaksi** (`resources/views/pdf/report.blade.php`) sesuai filter |
+
+### 7. Contact Us *(Opsional)*
+| Method | Endpoint | Tugas Backend |
+|---|---|---|
+| `POST` | `/contact` | Simpan pesan dari form Contact Us di landing page ke tabel `contact_messages` *(opsional, bisa langsung lewat tombol WhatsApp saja)* |
+
+---
+
+## Ringkasan Database & Dokumen Acuan
+
+Cukup **5 tabel utama** untuk backend:
+1. `users` — akun login Admin.
+2. `customers` — data nasabah outlet (tanpa login, memiliki flag `is_blacklisted` & soft delete).
+3. `item_categories` — 4 kategori barang statis (`Emas Perhiasan`, `Logam Mulia`, `Elektronik`, `Kendaraan`) beserta batas LTV.
+4. `transactions` — data gadai, taksiran, nominal, bunga, `vault_code` (brankas), jatuh tempo, & status.
+5. `payments` — catatan angsuran/pelunasan dan denda keterlambatan.
+
+Untuk detail skema kolom, rumus perhitungan bunga/denda, dan urutan milestone pengerjaan backend, baca **[PRD-Gadai-In.md](PRD-Gadai-In.md)**.
+Untuk acuan warna, tipografi, dan gaya UI, baca **[design.md](design.md)**.
