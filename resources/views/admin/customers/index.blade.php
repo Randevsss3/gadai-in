@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Manajemen Pelanggan')
-@section('breadcrumb', 'Panel Admin / Pelanggan')
+@section('breadcrumb', 'Pelanggan')
 
 @section('content')
     @php

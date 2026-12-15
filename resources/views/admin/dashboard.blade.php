@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
-@section('title', 'Dashboard Admin')
-@section('breadcrumb', 'Panel Admin / Dashboard')
+<!-- @section('title', 'Dashboard') -->
+@section('breadcrumb', 'Dashboard')
 
 @section('content')
     @php
