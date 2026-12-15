@@ -24,7 +24,7 @@
                 <p class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-brand-orange">Ringkasan operasional</p>
                 <h1 class="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">Dashboard Admin</h1>
                 <p class="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-muted">
-                    Pantau performa transaksi, pendapatan, dan pengajuan yang menunggu verifikasi petugas.
+                    Pantau data pelanggan, transaksi gadai, pendapatan, dan pinjaman yang perlu ditaksir atau melewati jatuh tempo.
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -111,8 +111,8 @@
         <section class="space-y-3">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <h2 class="font-display text-lg font-semibold text-ink">Pengajuan Terbaru</h2>
-                    <p class="mt-1 font-sans text-sm text-muted">5 pengajuan dengan status menunggu verifikasi.</p>
+                    <h2 class="font-display text-lg font-semibold text-ink">Perlu Perhatian Admin</h2>
+                    <p class="mt-1 font-sans text-sm text-muted">Daftar transaksi menunggu taksiran final atau melewati jatuh tempo.</p>
                 </div>
                 <a href="{{ route('admin.transactions.index') }}" class="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-brand-navy transition hover:text-brand-orange">
                     Lihat semua transaksi
@@ -152,7 +152,7 @@
                                 href="{{ route('admin.transactions.show', $transaction->code) }}"
                                 class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 font-sans text-xs font-semibold text-brand-navy transition hover:border-brand-navy/30 hover:bg-canvas"
                             >
-                                Verifikasi
+                                {{ $transaction->status === 'pending' ? 'Taksir' : 'Tindak Lanjut' }}
                                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
                                 </svg>

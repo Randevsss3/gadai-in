@@ -18,9 +18,10 @@
         $statusLabels = [
             'active' => 'Aktif',
             'overdue' => 'Jatuh Tempo',
+            'auction' => 'Siap Lelang',
             'completed' => 'Lunas',
             'rejected' => 'Ditolak',
-            'pending' => 'Menunggu Verifikasi',
+            'pending' => 'Menunggu Taksiran',
         ];
         $reportData = $rows
             ->map(fn ($row) => [
@@ -138,6 +139,7 @@
                             <option value="">Semua status</option>
                             <option value="active">Aktif</option>
                             <option value="overdue">Jatuh Tempo</option>
+                            <option value="auction">Siap Lelang</option>
                             <option value="completed">Lunas</option>
                             <option value="rejected">Ditolak</option>
                         </select>

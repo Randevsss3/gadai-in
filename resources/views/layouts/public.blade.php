@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Gadai-In — Gadai Online Cepat, Aman, dan Terpercaya')</title>
+    <title>@yield('title', 'Gadai-In — Layanan Gadai Cepat, Aman, dan Terpercaya')</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,13 +26,13 @@
 
                 <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
                     <a href="{{ url('/') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-brand-navy/5 hover:text-brand-navy">Beranda</a>
-                    <a href="{{ url('/simulasi') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-brand-navy/5 hover:text-brand-navy">Simulasi</a>
-                    <a href="{{ url('/#cara-kerja') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-brand-navy/5 hover:text-brand-navy">Cara Kerja</a>
+                    <a href="{{ url('/#cara-kerja') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-brand-navy/5 hover:text-brand-navy">Alur Gadai</a>
+                    <a href="{{ url('/#kategori') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-brand-navy/5 hover:text-brand-navy">Kategori Barang</a>
+                    <a href="{{ url('/#hubungi-kami') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-muted transition hover:bg-brand-navy/5 hover:text-brand-navy">Hubungi Kami</a>
                 </nav>
 
                 <div class="hidden items-center gap-2 md:flex">
-                    <x-button variant="outline" size="sm" :href="url('/login')">Masuk</x-button>
-                    <x-button variant="primary" size="sm" :href="url('/register')">Daftar</x-button>
+                    <x-button variant="primary" size="sm" :href="url('/#hubungi-kami')">Hubungi Admin</x-button>
                 </div>
 
                 <button
@@ -50,12 +50,12 @@
 
             <div x-show="mobileOpen" x-cloak x-transition class="border-t border-line bg-surface md:hidden">
                 <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6" aria-label="Navigasi seluler">
-                    <a href="{{ url('/') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-canvas">Beranda</a>
-                    <a href="{{ url('/simulasi') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-canvas">Simulasi</a>
-                    <a href="{{ url('/#cara-kerja') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-canvas">Cara Kerja</a>
-                    <div class="mt-2 grid grid-cols-2 gap-2">
-                        <x-button variant="outline" size="sm" :href="url('/login')">Masuk</x-button>
-                        <x-button variant="primary" size="sm" :href="url('/register')">Daftar</x-button>
+                    <a href="{{ url('/') }}" x-on:click="mobileOpen = false" class="rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-canvas">Beranda</a>
+                    <a href="{{ url('/#cara-kerja') }}" x-on:click="mobileOpen = false" class="rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-canvas">Alur Gadai</a>
+                    <a href="{{ url('/#kategori') }}" x-on:click="mobileOpen = false" class="rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-canvas">Kategori Barang</a>
+                    <a href="{{ url('/#hubungi-kami') }}" x-on:click="mobileOpen = false" class="rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-canvas">Hubungi Kami</a>
+                    <div class="mt-2">
+                        <x-button variant="primary" size="sm" class="w-full" :href="url('/#hubungi-kami')">Hubungi Admin</x-button>
                     </div>
                 </nav>
             </div>
@@ -75,51 +75,32 @@
                         <span class="font-display text-lg font-semibold text-brand-yellow">Gadai-In</span>
                     </div>
                     <p class="max-w-sm font-sans text-sm leading-relaxed text-white/65">
-                        Solusi gadai online yang transparan, aman, dan terpercaya untuk kebutuhan dana Anda. Simulasikan, ajukan, dan pantau dalam satu platform.
+                        Solusi gadai outlet yang transparan, aman, dan terpercaya untuk kebutuhan dana Anda. Proses langsung di kantor dengan penyimpanan brankas aman dan Surat Gadai resmi.
                     </p>
-                    <div class="flex items-center gap-3">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-white/70">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12l1.8 1.8 3.7-3.8" />
-                            </svg>
-                        </span>
-                        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-white/70">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-2.2 0-4 1.1-4 2.5S9.8 13 12 13s4 1.1 4 2.5S14.2 18 12 18m0-10V6m0 12v-2" />
-                                <circle cx="12" cy="12" r="9" />
-                            </svg>
-                        </span>
-                        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-white/70">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                            </svg>
-                        </span>
-                    </div>
                 </div>
 
                 <div>
                     <h2 class="font-display text-sm font-semibold text-white">Navigasi</h2>
                     <ul class="mt-4 space-y-2.5 font-sans text-sm text-white/65">
                         <li><a href="{{ url('/') }}" class="transition hover:text-brand-yellow">Beranda</a></li>
-                        <li><a href="{{ url('/simulasi') }}" class="transition hover:text-brand-yellow">Simulasi Gadai</a></li>
-                        <li><a href="{{ url('/#cara-kerja') }}" class="transition hover:text-brand-yellow">Cara Kerja</a></li>
-                        <li><a href="{{ url('/login') }}" class="transition hover:text-brand-yellow">Masuk</a></li>
+                        <li><a href="{{ url('/#cara-kerja') }}" class="transition hover:text-brand-yellow">Alur Gadai</a></li>
+                        <li><a href="{{ url('/#kategori') }}" class="transition hover:text-brand-yellow">Kategori Barang</a></li>
+                        <li><a href="{{ url('/#hubungi-kami') }}" class="transition hover:text-brand-yellow">Hubungi Kami</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h2 class="font-display text-sm font-semibold text-white">Layanan</h2>
                     <ul class="mt-4 space-y-2.5 font-sans text-sm text-white/65">
-                        <li><a href="{{ url('/simulasi') }}" class="transition hover:text-brand-yellow">Gadai Emas</a></li>
-                        <li><a href="{{ url('/simulasi') }}" class="transition hover:text-brand-yellow">Gadai Elektronik</a></li>
-                        <li><a href="{{ url('/simulasi') }}" class="transition hover:text-brand-yellow">Gadai Kendaraan</a></li>
-                        <li><a href="{{ url('/register') }}" class="transition hover:text-brand-yellow">Daftar Nasabah</a></li>
+                        <li><a href="{{ url('/#kategori') }}" class="transition hover:text-brand-yellow">Gadai Emas &amp; Logam Mulia</a></li>
+                        <li><a href="{{ url('/#kategori') }}" class="transition hover:text-brand-yellow">Gadai Elektronik</a></li>
+                        <li><a href="{{ url('/#kategori') }}" class="transition hover:text-brand-yellow">Gadai Kendaraan</a></li>
+                        <li><a href="{{ url('/admin/login') }}" class="transition hover:text-brand-yellow">Portal Admin</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h2 class="font-display text-sm font-semibold text-white">Hubungi Kami</h2>
+                    <h2 class="font-display text-sm font-semibold text-white">Outlet &amp; Kontak</h2>
                     <ul class="mt-4 space-y-3 font-sans text-sm text-white/65">
                         <li class="flex items-start gap-2.5">
                             <svg class="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -138,7 +119,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.1 7-11a7 7 0 10-14 0c0 5.9 7 11 7 11z" />
                                 <circle cx="12" cy="10" r="2.5" />
                             </svg>
-                            <span>Senin–Sabtu, 08.00–17.00 WIB</span>
+                            <span>Jl. Asia Afrika No. 1, Bandung<br>Senin–Sabtu, 08.00–17.00 WIB</span>
                         </li>
                     </ul>
                 </div>
@@ -148,8 +129,8 @@
                 <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 font-sans text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
                     <p>&copy; {{ date('Y') }} Gadai-In. Seluruh hak cipta dilindungi.</p>
                     <div class="flex items-center gap-4">
-                        <a href="{{ url('/') }}#cara-kerja" class="transition hover:text-brand-yellow">Kebijakan Privasi</a>
-                        <a href="{{ url('/') }}#cara-kerja" class="transition hover:text-brand-yellow">Syarat &amp; Ketentuan</a>
+                        <a href="{{ url('/#faq') }}" class="transition hover:text-brand-yellow">FAQ</a>
+                        <a href="{{ url('/#hubungi-kami') }}" class="transition hover:text-brand-yellow">Kontak Admin</a>
                     </div>
                 </div>
             </div>

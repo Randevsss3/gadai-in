@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Gadai-In — Gadai Online Cepat, Aman, dan Terpercaya')
+@section('title', 'Gadai-In — Layanan Gadai Cepat, Aman, dan Terpercaya')
 
 @section('content')
     <section class="relative overflow-hidden bg-brand-navy">
@@ -16,19 +16,19 @@
                 </span> -->
 
                 <h1 class="mt-6 max-w-2xl font-display text-4xl font-bold leading-[1.12] tracking-tight text-[#F4F6FF] sm:text-5xl xl:text-[3.4rem]">
-                    Solusi Cepat, <span class="text-brand-yellow">Aman</span> dan <span class="text-brand-yellow">Terpercaya</span>
+                    Solusi Dana Cepat, <span class="text-brand-yellow">Aman</span> dan <span class="text-brand-yellow">Terpercaya</span>
                 </h1>
 
                 <p class="mt-5 max-w-xl font-sans text-base leading-relaxed text-white/70 sm:text-lg">
-                    Simulasikan taksiran barang berharga Anda, ajukan gadai secara online, dan pantau jatuh tempo dari satu tempat. Transparan sejak simulasi pertama.
+                    Kunjungi outlet Gadai-In dengan membawa barang jaminan dan KTP Anda. Petugas kami menaksir secara transparan, menerbitkan Surat Gadai resmi, dan mencairkan dana di hari yang sama.
                 </p>
 
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <x-button variant="primary" size="lg" :href="url('/simulasi')">
-                        Ajukan Gadai Sekarang →
+                    <x-button variant="primary" size="lg" :href="url('/#hubungi-kami')">
+                        Hubungi Admin →
                     </x-button>
                     <a href="#cara-kerja" class="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/20 px-6 font-sans text-base font-semibold text-white transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40">
-                        Lihat Cara Kerja
+                        Lihat Alur Gadai
                     </a>
                 </div>
 
@@ -37,19 +37,19 @@
                         <svg class="h-4 w-4 text-brand-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
-                        Simulasi gratis
+                        Taksiran transparan di tempat
                     </span>
                     <span class="inline-flex items-center gap-2">
                         <svg class="h-4 w-4 text-brand-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
-                        Bunga transparan
+                        Simpan di brankas aman
                     </span>
                     <span class="inline-flex items-center gap-2">
                         <svg class="h-4 w-4 text-brand-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
-                        Dana cepat cair
+                        Dana langsung cair
                     </span>
                 </div>
             </div>
@@ -59,38 +59,38 @@
                 <div class="relative rounded-[1.75rem] border border-white/10 bg-white/10 p-5 shadow-2xl backdrop-blur">
                     <div class="flex items-center justify-between gap-3">
                         <div>
-                            <p class="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Simulasi cepat</p>
-                            <p class="mt-1 font-display text-lg font-semibold text-white">Emas Perhiasan 10 gram</p>
+                            <p class="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Info layanan outlet</p>
+                            <p class="mt-1 font-display text-lg font-semibold text-white">Kantor Pusat Bandung</p>
                         </div>
-                        <x-badge color="yellow" label="Gratis" />
+                        <x-badge color="yellow" label="Buka Hari Ini" />
                     </div>
 
                     <div class="mt-5 rounded-2xl bg-surface p-5 shadow-card">
-                        <p class="font-sans text-xs font-medium text-muted">Estimasi pinjaman maksimal</p>
-                        <p class="mt-1 font-mono text-3xl font-bold tabular-nums text-brand-navy">Rp 10.800.000</p>
+                        <p class="font-sans text-xs font-medium text-muted">Suku bunga flat mulai dari</p>
+                        <p class="mt-1 font-mono text-3xl font-bold tabular-nums text-brand-navy">1,2% <span class="font-sans text-sm font-medium text-muted">/ bulan</span></p>
 
                         <div class="mt-5 space-y-3 border-t border-line pt-4">
                             <div class="flex items-center justify-between gap-4">
-                                <span class="font-sans text-sm text-muted">Nilai taksiran</span>
-                                <span class="font-mono text-sm font-semibold tabular-nums text-ink">Rp 12.000.000</span>
-                            </div>
-                            <div class="flex items-center justify-between gap-4">
-                                <span class="font-sans text-sm text-muted">Bunga per bulan</span>
-                                <span class="font-mono text-sm font-semibold tabular-nums text-ink">1,2%</span>
-                            </div>
-                            <div class="flex items-center justify-between gap-4">
-                                <span class="font-sans text-sm text-muted">Biaya admin</span>
+                                <span class="font-sans text-sm text-muted">Biaya administrasi</span>
                                 <span class="font-mono text-sm font-semibold tabular-nums text-ink">Rp 50.000</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="font-sans text-sm text-muted">Tenor pinjaman</span>
+                                <span class="font-mono text-sm font-semibold tabular-nums text-ink">1 – 6 bulan</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="font-sans text-sm text-muted">Jam operasional</span>
+                                <span class="font-mono text-sm font-semibold tabular-nums text-ink">08.00 – 17.00 WIB</span>
                             </div>
                         </div>
 
-                        <x-button variant="primary" class="mt-5 w-full" :href="url('/simulasi')">
-                            Hitung Nilai Barang Saya
+                        <x-button variant="primary" class="mt-5 w-full" :href="url('/#hubungi-kami')">
+                            Tanya Admin Sekarang
                         </x-button>
                     </div>
 
                     <p class="mt-4 text-center font-sans text-xs text-white/55">
-                        Hasil dapat berbeda setelah verifikasi petugas.
+                        Cukup bawa KTP asli dan barang jaminan ke outlet kami.
                     </p>
                 </div>
             </div>
@@ -106,9 +106,9 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                         </svg>
                     </span>
-                    <h2 class="mt-4 font-display text-lg font-semibold text-brand-navy">Proses Cepat</h2>
+                    <h2 class="mt-4 font-display text-lg font-semibold text-brand-navy">Proses Cepat di Outlet</h2>
                     <p class="mt-2 font-sans text-sm leading-relaxed text-muted">
-                        Simulasi dalam hitungan detik, pengajuan online, dan pencairan setelah verifikasi petugas.
+                        Isi formulir singkat di kantor, barang langsung ditaksir petugas, dan dana cair saat itu juga setelah disetujui.
                     </p>
                 </x-card>
 
@@ -119,9 +119,9 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12l1.8 1.8 3.7-3.8" />
                         </svg>
                     </span>
-                    <h2 class="mt-4 font-display text-lg font-semibold text-brand-navy">Aman &amp; Terpercaya</h2>
+                    <h2 class="mt-4 font-display text-lg font-semibold text-brand-navy">Brankas Aman &amp; Surat Resmi</h2>
                     <p class="mt-2 font-sans text-sm leading-relaxed text-muted">
-                        Barang jaminan tercatat rapi, nilai taksiran jelas, dan setiap transaksi memiliki bukti gadai.
+                        Barang jaminan disimpan rapi di brankas khusus dengan kode penyimpanan dan dilengkapi Surat Gadai resmi.
                     </p>
                 </x-card>
 
@@ -134,7 +134,7 @@
                     </span>
                     <h2 class="mt-4 font-display text-lg font-semibold text-brand-navy">Bunga Kompetitif</h2>
                     <p class="mt-2 font-sans text-sm leading-relaxed text-muted">
-                        Bunga flat 1,2% per bulan dengan biaya administrasi tetap yang tertera sejak awal.
+                        Bunga flat 1,2% per bulan dengan biaya administrasi tetap yang dijelaskan sejak awal sebelum tanda tangan.
                     </p>
                 </x-card>
             </div>
@@ -144,22 +144,22 @@
     <section id="cara-kerja" class="py-20 sm:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
-                <span class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Cara Kerja</span>
+                <span class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Alur Gadai</span>
                 <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                    Empat langkah, dana lebih cepat
+                    Empat langkah mudah di outlet
                 </h2>
                 <p class="mt-3 font-sans text-base leading-relaxed text-muted">
-                    Mulai dari simulasi taksiran sampai pencairan. Semua langkah dirancang sederhana dan transparan.
+                    Seluruh proses pengajuan dilakukan langsung bersama petugas kami agar lebih cepat, jelas, dan aman.
                 </p>
             </div>
 
             <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @php
                     $steps = [
-                        ['title' => 'Simulasikan Barang', 'desc' => 'Pilih kategori, isi berat atau harga pasar, lalu lihat estimasi pinjaman maksimal.'],
-                        ['title' => 'Ajukan Gadai', 'desc' => 'Daftar akun nasabah, isi data barang, dan unggah foto kondisi barang.'],
-                        ['title' => 'Verifikasi Petugas', 'desc' => 'Petugas memeriksa fisik barang dan menetapkan nilai taksiran final.'],
-                        ['title' => 'Dana Cair', 'desc' => 'Setujui hasil taksiran, terima dana, dan pantau jatuh tempo di dashboard.'],
+                        ['title' => 'Datang & Serahkan Berkas', 'desc' => 'Kunjungi outlet Gadai-In dengan membawa KTP asli, barang jaminan, dan isi formulir singkat.'],
+                        ['title' => 'Taksir Barang', 'desc' => 'Petugas menginput data nasabah, memeriksa fisik barang, dan menyampaikan nilai taksiran.'],
+                        ['title' => 'Surat Gadai & Cairkan Dana', 'desc' => 'Jika taksiran disetujui, Surat Gadai diterbitkan, dana cair, dan barang disimpan di brankas.'],
+                        ['title' => 'Lunasi & Ambil Barang', 'desc' => 'Bayar angsuran atau pelunasan sebelum jatuh tempo di outlet, barang dikembalikan utuh.'],
                     ];
                 @endphp
 
@@ -181,7 +181,7 @@
         </div>
     </section>
 
-    <section class="border-y border-line bg-white/60 py-20 sm:py-24">
+    <section id="kategori" class="border-y border-line bg-white/60 py-20 sm:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div class="max-w-2xl">
@@ -190,10 +190,10 @@
                         Barang berharga yang kami terima
                     </h2>
                     <p class="mt-3 font-sans text-base leading-relaxed text-muted">
-                        Setiap kategori memiliki batas pinjaman (LTV) yang berbeda sesuai nilai dan risiko barang.
+                        Setiap kategori memiliki batas pinjaman (LTV) sesuai nilai taksiran dan kondisi fisik barang.
                     </p>
                 </div>
-                <x-button variant="outline" :href="url('/simulasi')">Coba Simulasi</x-button>
+                <x-button variant="outline" :href="url('/#hubungi-kami')">Tanya Admin</x-button>
             </div>
 
             <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -247,12 +247,12 @@
     <section class="py-20 sm:py-24">
         <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
             <div>
-                <span class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Ringkasan Bunga</span>
+                <span class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Ringkasan Biaya</span>
                 <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
                     Biaya yang jelas sejak awal
                 </h2>
                 <p class="mt-3 font-sans text-base leading-relaxed text-muted">
-                    Kami memakai bunga flat per bulan dan biaya administrasi tetap. Tidak ada biaya tersembunyi yang mengubah total tagihan Anda.
+                    Kami memakai bunga flat per bulan dan biaya administrasi tetap. Rincian tagihan tercantum jelas pada Surat Gadai Anda.
                 </p>
 
                 <div class="mt-8 space-y-4">
@@ -318,15 +318,15 @@
                 </div>
 
                 <div class="border-t border-line px-6 py-5">
-                    <x-button variant="primary" class="w-full" :href="url('/simulasi')">
-                        Hitung dengan Barang Saya
+                    <x-button variant="primary" class="w-full" :href="url('/#hubungi-kami')">
+                        Konsultasi dengan Admin
                     </x-button>
                 </div>
             </x-card>
         </div>
     </section>
 
-    <section class="border-t border-line bg-white/60 py-20 sm:py-24">
+    <section id="faq" class="border-t border-line bg-white/60 py-20 sm:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
                 <div>
@@ -335,19 +335,19 @@
                         Pertanyaan yang sering diajukan
                     </h2>
                     <p class="mt-3 font-sans text-base leading-relaxed text-muted">
-                        Belum menemukan jawaban? Hubungi petugas kami melalui kanal yang tersedia di footer.
+                        Masih ada yang ingin ditanyakan sebelum datang ke outlet? Hubungi admin kami melalui form kontak di bawah.
                     </p>
-                    <x-button variant="outline" class="mt-6" :href="url('/simulasi')">Mulai Simulasi</x-button>
+                    <x-button variant="outline" class="mt-6" :href="url('/#hubungi-kami')">Hubungi Admin</x-button>
                 </div>
 
-                <div class="space-y-3" x-data="{ open: 1 }">
+                <div class="space-y-3" x-data="{ open: 0 }">
                     @php
                         $faqs = [
-                            ['q' => 'Apa saja barang yang bisa digadaikan?', 'a' => 'Emas perhiasan, logam mulia, elektronik, dan kendaraan dengan dokumen kepemilikan yang jelas. Barang akan diperiksa kondisi dan keasliannya oleh petugas sebelum disetujui.'],
-                            ['q' => 'Bagaimana cara menghitung taksiran?', 'a' => 'Untuk emas, taksiran dihitung dari berat, kadar karat, dan harga emas 24K per gram. Untuk barang non-emas, taksiran dihitung dari perkiraan harga pasar setelah faktor penyusutan. Nilai pinjaman maksimal mengikuti LTV kategori.'],
-                            ['q' => 'Berapa lama proses pencairan?', 'a' => 'Pengajuan online dapat diverifikasi pada hari yang sama saat jam operasional. Setelah petugas menyetujui taksiran final, dana dicairkan sesuai metode yang tersedia di cabang.'],
-                            ['q' => 'Apakah data dan barang saya aman?', 'a' => 'Data pengajuan disimpan pada sistem internal dan hanya diakses oleh petugas yang berwenang. Barang jaminan dicatat lengkap dengan foto dan Surat Bukti Gadai.'],
-                            ['q' => 'Bagaimana jika saya terlambat menebus?', 'a' => 'Akan dikenakan denda harian sesuai ketentuan yang berlaku. Rincian denda dan total tagihan dapat dilihat pada halaman detail transaksi di dashboard nasabah.'],
+                            ['q' => 'Apa saja syarat menggadaikan barang di Gadai-In?', 'a' => 'Cukup datang ke outlet membawa KTP asli yang masih berlaku, barang jaminan, serta kelengkapan surat/dokumen barang (jika ada) untuk mengisi formulir pengajuan bersama petugas.'],
+                            ['q' => 'Apa saja barang yang bisa digadaikan?', 'a' => 'Emas perhiasan, logam mulia, elektronik, dan kendaraan dengan dokumen kepemilikan yang jelas. Petugas akan memeriksa fisik dan keaslian barang secara langsung di outlet.'],
+                            ['q' => 'Berapa lama proses pencairan dana?', 'a' => 'Setelah petugas selesai menaksir dan Anda menyetujui nilai pinjaman, Surat Gadai langsung dicetak dan dana dicairkan pada hari yang sama secara tunai atau transfer.'],
+                            ['q' => 'Apakah barang jaminan saya aman?', 'a' => 'Barang jaminan dicatat dalam sistem beserta nomor brankas dan foto kondisi, disimpan di brankas khusus kantor, dan dilindungi oleh Surat Gadai resmi.'],
+                            ['q' => 'Bagaimana jika terlambat menebus melewati jatuh tempo?', 'a' => 'Pinjaman yang melewati jatuh tempo dikenakan denda harian sesuai ketentuan. Jika tidak dilunasi melewati masa tenggang, barang dapat masuk status siap lelang sesuai perjanjian pada Surat Gadai.'],
                         ];
                     @endphp
 
@@ -376,25 +376,178 @@
         </div>
     </section>
 
-    <section class="pb-20 pt-4 sm:pb-24">
+    <section id="hubungi-kami" class="py-20 sm:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="relative overflow-hidden rounded-[2rem] bg-brand-navy px-6 py-12 shadow-sidebar sm:px-10 lg:px-14">
-                <div class="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-brand-yellow/20 blur-3xl"></div>
-                <div class="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-brand-orange/20 blur-3xl"></div>
+            <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+                <div class="relative overflow-hidden rounded-[2rem] bg-brand-navy p-8 text-white shadow-sidebar sm:p-10">
+                    <div class="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-brand-yellow/20 blur-3xl"></div>
+                    <div class="pointer-events-none absolute -bottom-24 -left-12 h-56 w-56 rounded-full bg-brand-orange/20 blur-3xl"></div>
 
-                <div class="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-                    <div class="max-w-2xl">
-                        <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                            Siap tahu nilai barang Anda?
-                        </h2>
-                        <p class="mt-3 font-sans text-base leading-relaxed text-white/70">
-                            Coba simulasi gratis sekarang. Tidak perlu daftar untuk melihat estimasi pinjaman maksimal.
-                        </p>
+                    <div class="relative space-y-6">
+                        <div>
+                            <span class="font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand-yellow">Contact Us</span>
+                            <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white">
+                                Hubungi Admin Gadai-In
+                            </h2>
+                            <p class="mt-3 font-sans text-sm leading-relaxed text-white/75">
+                                Ingin tanya perkiraan taksiran, syarat berkas, atau jadwal kunjungan ke outlet? Hubungi admin kami langsung lewat WhatsApp, telepon, atau kirim pesan.
+                            </p>
+                        </div>
+
+                        <dl class="space-y-4 border-t border-white/10 pt-6">
+                            <div class="flex items-start gap-3">
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-brand-yellow">
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2l2 5-2 1a11 11 0 005 5l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <dt class="font-sans text-xs font-semibold uppercase tracking-wide text-white/60">WhatsApp &amp; Telepon</dt>
+                                    <dd class="mt-0.5 font-mono text-base font-semibold tabular-nums text-white">0812-3456-7890</dd>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-brand-yellow">
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4zM4 7l8 6 8-6" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <dt class="font-sans text-xs font-semibold uppercase tracking-wide text-white/60">Email Admin</dt>
+                                    <dd class="mt-0.5 font-sans text-sm font-medium text-white">cs@gadai-in.id</dd>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-brand-yellow">
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.1 7-11a7 7 0 10-14 0c0 5.9 7 11 7 11z" />
+                                        <circle cx="12" cy="10" r="2.5" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <dt class="font-sans text-xs font-semibold uppercase tracking-wide text-white/60">Alamat Outlet</dt>
+                                    <dd class="mt-0.5 font-sans text-sm leading-relaxed text-white">
+                                        Jl. Asia Afrika No. 1, Bandung<br>
+                                        <span class="text-white/70">Senin – Sabtu, 08.00 – 17.00 WIB</span>
+                                    </dd>
+                                </div>
+                            </div>
+                        </dl>
+
+                        <div class="pt-2">
+                            <a
+                                href="https://wa.me/6281234567890?text=Halo%20Admin%20Gadai-In%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20gadai."
+                                target="_blank"
+                                rel="noopener"
+                                class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-orange px-6 font-sans text-sm font-semibold text-white transition hover:bg-brand-orange-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow"
+                            >
+                                Chat Admin via WhatsApp →
+                            </a>
+                        </div>
                     </div>
-                    <x-button variant="primary" size="lg" class="shrink-0" :href="url('/simulasi')">
-                        Ajukan Gadai Sekarang →
-                    </x-button>
                 </div>
+
+                <x-card padding="lg">
+                    <div
+                        x-data="{
+                            name: '',
+                            phone: '',
+                            category: 'Emas Perhiasan',
+                            message: '',
+                            sent: false,
+                            submit() {
+                                this.sent = true;
+                            },
+                            reset() {
+                                this.name = '';
+                                this.phone = '';
+                                this.category = 'Emas Perhiasan';
+                                this.message = '';
+                                this.sent = false;
+                            }
+                        }"
+                    >
+                        <h3 class="font-display text-xl font-semibold text-ink">Kirim Pesan ke Admin</h3>
+                        <p class="mt-1 font-sans text-sm text-muted">
+                            Tulis pertanyaan Anda, admin kami akan menghubungi balik melalui WhatsApp atau telepon.
+                        </p>
+
+                        <div x-show="sent" x-cloak class="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+                            <p class="font-display text-base font-semibold text-emerald-800">Pesan berhasil dikirim</p>
+                            <p class="mt-1 font-sans text-sm leading-relaxed text-emerald-700">
+                                Terima kasih, <span class="font-semibold" x-text="name || 'Nasabah'"></span>. Admin Gadai-In akan segera menghubungi Anda di nomor
+                                <span class="font-mono font-semibold tabular-nums" x-text="phone"></span> pada jam operasional.
+                            </p>
+                            <button
+                                type="button"
+                                x-on:click="reset()"
+                                class="mt-4 inline-flex items-center rounded-lg border border-emerald-300 bg-white px-3.5 py-2 font-sans text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100"
+                            >
+                                Kirim Pesan Lain
+                            </button>
+                        </div>
+
+                        <form x-show="! sent" x-on:submit.prevent="submit()" class="mt-6 space-y-4">
+                            <div class="grid gap-4 sm:grid-cols-2">
+                                <x-input
+                                    name="contact_name"
+                                    label="Nama lengkap"
+                                    placeholder="Nama Anda"
+                                    x-model="name"
+                                    required
+                                />
+                                <x-input
+                                    name="contact_phone"
+                                    type="tel"
+                                    label="No. WhatsApp / HP"
+                                    placeholder="08xxxxxxxxxx"
+                                    x-model="phone"
+                                    mono
+                                    required
+                                />
+                            </div>
+
+                            <div>
+                                <label for="contact_category" class="mb-1.5 block text-sm font-medium text-ink">
+                                    Kategori barang yang ditanyakan
+                                </label>
+                                <select
+                                    id="contact_category"
+                                    name="contact_category"
+                                    x-model="category"
+                                    class="block w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 font-sans text-sm text-ink shadow-sm transition focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
+                                >
+                                    <option value="Emas Perhiasan">Emas Perhiasan</option>
+                                    <option value="Logam Mulia">Logam Mulia</option>
+                                    <option value="Elektronik">Elektronik</option>
+                                    <option value="Kendaraan">Kendaraan</option>
+                                    <option value="Pertanyaan Umum">Pertanyaan Umum</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="contact_message" class="mb-1.5 block text-sm font-medium text-ink">
+                                    Pesan / pertanyaan <span class="text-brand-orange">*</span>
+                                </label>
+                                <textarea
+                                    id="contact_message"
+                                    name="contact_message"
+                                    rows="4"
+                                    x-model="message"
+                                    required
+                                    placeholder="Contoh: Halo admin, saya mau gadai emas 22K berat 5 gram, apa saja syarat yang perlu dibawa?"
+                                    class="block w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 font-sans text-sm text-ink shadow-sm placeholder:text-muted/60 transition focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
+                                ></textarea>
+                            </div>
+
+                            <x-button variant="primary" type="submit" class="w-full">
+                                Kirim Pesan ke Admin
+                            </x-button>
+                        </form>
+                    </div>
+                </x-card>
             </div>
         </div>
     </section>

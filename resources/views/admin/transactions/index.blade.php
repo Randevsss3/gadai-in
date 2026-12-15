@@ -88,7 +88,7 @@
                 <p class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-brand-orange">Operasional gadai</p>
                 <h1 class="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">Manajemen Transaksi</h1>
                 <p class="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-muted">
-                    Cari transaksi, filter status, lalu buka detail untuk memverifikasi pengajuan atau mencatat transaksi walk-in.
+                    Input transaksi gadai dari berkas nasabah di outlet, lakukan taksiran barang, cetak Surat Gadai, dan pantau status jatuh tempo.
                 </p>
             </div>
 
@@ -137,6 +137,7 @@
                             <option value="pending">Menunggu Verifikasi</option>
                             <option value="active">Aktif</option>
                             <option value="overdue">Jatuh Tempo</option>
+                            <option value="auction">Siap Lelang</option>
                             <option value="completed">Lunas</option>
                             <option value="rejected">Ditolak</option>
                         </select>
@@ -281,7 +282,7 @@
                 </svg>
             </span>
             <p class="font-sans text-sm leading-relaxed text-muted">
-                Transaksi berstatus <span class="font-semibold text-ink">Menunggu Verifikasi</span> harus diperiksa fisik barangnya sebelum disetujui. Gunakan tombol <span class="font-semibold text-ink">Verifikasi</span> pada baris transaksi.
+                Transaksi baru berstatus <span class="font-semibold text-ink">Menunggu Verifikasi</span>. Klik <span class="font-semibold text-ink">Verifikasi / Detail</span> untuk menetapkan taksiran final, mencetak Surat Gadai, menyimpan kode brankas, atau menindaklanjuti pinjaman jatuh tempo.
             </p>
         </div>
     </div>
@@ -290,8 +291,8 @@
         <div x-data="{ categoryType: 'gold' }">
             <div class="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
                 <div>
-                    <h2 class="font-display text-lg font-semibold text-ink">Tambah Transaksi Walk-in</h2>
-                    <p class="mt-1 font-sans text-sm text-muted">Catat nasabah yang datang langsung ke kantor.</p>
+                    <h2 class="font-display text-lg font-semibold text-ink">Input Transaksi Gadai Baru</h2>
+                    <p class="mt-1 font-sans text-sm text-muted">Catat berkas nasabah dan barang jaminan yang dibawa ke outlet.</p>
                 </div>
                 <button type="button" x-on:click="$dispatch('close-modal', 'transaksi-walkin')" class="rounded-lg p-1.5 text-muted transition hover:bg-canvas hover:text-ink" aria-label="Tutup modal">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -371,6 +372,8 @@
                     </div>
 
                     <x-input name="loan_amount" type="number" min="100000" step="1000" label="Nominal pinjaman (Rp)" placeholder="4000000" prefix="Rp" mono required />
+
+                    <x-input name="vault_code" label="Kode brankas (opsional)" placeholder="Contoh: BRK-A01" mono class="sm:col-span-2" hint="Bisa diisi sekarang atau saat taksiran disetujui." />
                 </div>
 
                 <div class="mt-5 rounded-xl border border-line bg-canvas px-4 py-3">

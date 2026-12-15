@@ -52,8 +52,14 @@
                 </p>
             </div>
 
-            <div class="flex items-center gap-2">
-                @if (in_array($transaction->status, ['active', 'overdue']))
+            <div class="flex flex-wrap items-center gap-2">
+                @if (in_array($transaction->status, ['active', 'overdue', 'completed', 'auction'], true))
+                    <x-button variant="outline" size="sm" :href="route('dev.pdf.pawn-letter')" target="_blank" rel="noopener">
+                        Cetak Surat Gadai
+                        <span class="rounded bg-red-100 px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums text-red-700">PDF</span>
+                    </x-button>
+                @endif
+                @if (in_array($transaction->status, ['active', 'overdue'], true))
                     <x-button variant="navy" size="sm" :href="route('admin.payments.index')">Catat Pembayaran</x-button>
                 @endif
                 <x-button variant="outline" size="sm" :href="route('admin.transactions.index')">Daftar Transaksi</x-button>
@@ -177,6 +183,10 @@
                             <dt class="font-sans text-sm text-muted">Tenor</dt>
                             <dd class="font-mono text-sm font-medium tabular-nums text-ink">{{ $transaction->tenor_months }} bulan</dd>
                         </div>
+                        <div class="flex items-center justify-between gap-4 py-3">
+                            <dt class="font-sans text-sm text-muted">Lokasi brankas</dt>
+                            <dd class="font-mono text-sm font-semibold tabular-nums text-brand-navy">{{ $transaction->vault_code ?? 'Belum disimpan' }}</dd>
+                        </div>
                     </dl>
                 </x-card>
 
@@ -250,6 +260,16 @@
                                 mono
                                 required
                                 :hint="'Maksimal '.$formatRp($ltvLimit).' berdasarkan batas LTV kategori.'"
+                            />
+
+                            <x-input
+                                name="vault_code"
+                                label="Kode penyimpanan brankas"
+                                :value="$transaction->vault_code ?? ''"
+                                placeholder="Contoh: BRK-A04"
+                                mono
+                                required
+                                hint="Wajib diisi agar barang tercatat di brankas saat dana dicairkan."
                             />
 
                             <div>
@@ -336,6 +356,27 @@
                                 </div>
                             @endif
                         </dl>
+
+                        @if ($transaction->status === 'overdue')
+                            <div class="mt-4 rounded-xl border border-red-200 bg-red-50 p-4">
+                                <p class="font-sans text-xs font-semibold uppercase tracking-wide text-red-700">Tindak lanjut jatuh tempo</p>
+                                <p class="mt-1 font-sans text-xs leading-relaxed text-red-700">
+                                    Pinjaman telah melewati jatuh tempo {{ $transaction->days_late }} hari. Jika tidak dilunasi, tandai barang siap lelang atau blacklist nasabah.
+                                </p>
+                                <div class="mt-3 flex flex-wrap gap-2">
+                                    <x-button variant="coral" size="sm" type="button" x-on:click="alert('Status akan diubah ke Siap Lelang setelah terhubung ke backend.')">
+                                        Tandai Siap Lelang
+                                    </x-button>
+                                </div>
+                            </div>
+                        @elseif ($transaction->status === 'completed')
+                            <div class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+                                <p class="font-sans text-xs font-semibold uppercase tracking-wide text-emerald-700">Status barang</p>
+                                <p class="mt-1 font-sans text-xs leading-relaxed text-emerald-700">
+                                    Pinjaman sudah lunas. Barang jaminan telah dikeluarkan dari brankas dan dikembalikan kepada nasabah.
+                                </p>
+                            </div>
+                        @endif
 
                         @if ($transaction->rejection_reason)
                             <div class="mt-4 rounded-xl border border-red-200 bg-red-50 p-4">

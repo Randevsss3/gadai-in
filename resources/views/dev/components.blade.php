@@ -244,10 +244,7 @@
             <h3 class="font-display text-lg font-semibold text-ink">9. Sidebar</h3>
             <div class="flex flex-col gap-4 xl:flex-row">
                 <div class="overflow-hidden rounded-2xl border border-line shadow-card">
-                    <x-sidebar variant="customer" static :active="'transactions'" class="h-[440px]" />
-                </div>
-                <div class="overflow-hidden rounded-2xl border border-line shadow-card">
-                    <x-sidebar variant="admin" static :active="'transactions'" class="h-[520px]" />
+                    <x-sidebar variant="admin" static :active="'transactions'" class="h-[460px]" />
                 </div>
             </div>
         </section>

@@ -35,7 +35,7 @@
                         </p>
                         <h1 class="mt-4 font-display text-2xl font-bold tracking-tight text-ink">Login Admin</h1>
                         <p class="mt-2 font-sans text-sm leading-relaxed text-muted">
-                            Masuk untuk memverifikasi pengajuan dan mengelola operasional gadai.
+                            Masuk untuk mengelola data nasabah, taksiran barang, surat gadai, dan monitoring jatuh tempo.
                         </p>
                     </div>
 
@@ -95,9 +95,9 @@
                                 <input id="remember" name="remember" type="checkbox" class="h-4 w-4 rounded border-line text-brand-navy focus:ring-brand-navy/30">
                                 Ingat saya
                             </label>
-                            <a href="{{ route('password.request') }}" class="font-sans text-sm font-semibold text-brand-navy transition hover:text-brand-orange">
-                                Lupa password?
-                            </a>
+                            <span class="font-sans text-xs text-muted">
+                                Lupa password? Hubungi admin utama
+                            </span>
                         </div>
 
                         <x-button variant="navy" type="submit" class="w-full">

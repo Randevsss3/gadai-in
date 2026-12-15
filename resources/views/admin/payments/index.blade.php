@@ -109,8 +109,10 @@
                             <p class="font-mono text-sm tabular-nums {{ $payment->late_fee > 0 ? 'font-semibold text-red-600' : 'text-muted' }}">{{ $formatRp($payment->late_fee) }}</p>
                         </td>
                         <td class="whitespace-nowrap px-4 py-4 text-right">
-                            <button
-                                type="button"
+                            <a
+                                href="{{ route('dev.pdf.receipt') }}"
+                                target="_blank"
+                                rel="noopener"
                                 class="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-2.5 py-1 font-sans text-xs font-semibold text-red-700 transition hover:border-red-300 hover:bg-red-100"
                                 title="Cetak bukti pembayaran PDF"
                                 aria-label="Cetak bukti {{ $payment->code }}"
@@ -119,7 +121,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M7 8V4h10v4M7 16H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v6H7z" />
                                 </svg>
                                 PDF
-                            </button>
+                            </a>
                         </td>
                     </tr>
                 @empty

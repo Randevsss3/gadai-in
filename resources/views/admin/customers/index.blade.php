@@ -25,6 +25,7 @@
                 'phone' => $customer->phone,
                 'address' => $customer->address,
                 'is_active' => $customer->is_active,
+                'is_blacklisted' => (bool) ($customer->is_blacklisted ?? false),
                 'registered' => $formatDate($customer->created_at),
             ])
             ->all();
@@ -41,7 +42,7 @@
             formMode: 'create',
             editingId: null,
             deleting: null,
-            form: { name: '', nik: '', email: '', phone: '', address: '', password: '' },
+            form: { name: '', nik: '', email: '', phone: '', address: '', is_blacklisted: false },
             get filtered() {
                 const keyword = this.search.trim().toLowerCase();
 
@@ -75,8 +76,8 @@
             openCreate() {
                 this.formMode = 'create';
                 this.editingId = null;
-                this.form = { name: '', nik: '', email: '', phone: '', address: '', password: '' };
-                this.formOpen = true;
+                this.form = { name: '', nik: '', email: '', phone: '', address: '', is_blacklisted: false };
+                this.$dispatch('open-modal', 'customer-form');
             },
             openEdit(row) {
                 this.formMode = 'edit';
@@ -84,18 +85,19 @@
                 this.form = {
                     name: row.name,
                     nik: row.nik || '',
-                    email: row.email,
+                    email: row.email || '',
                     phone: row.phone,
                     address: row.address || '',
-                    password: '',
+                    is_blacklisted: Boolean(row.is_blacklisted),
                 };
-                this.formOpen = true;
+                this.$dispatch('open-modal', 'customer-form');
             },
             submitForm() {
                 this.formOpen = false;
             },
             askDelete(row) {
                 this.deleting = row;
+                this.$dispatch('open-modal', 'customer-delete');
             },
             confirmDelete() {
                 this.deleting = null;
@@ -173,8 +175,10 @@
                         <td class="whitespace-nowrap px-4 py-4">
                             <span
                                 class="inline-flex items-center rounded-full border px-2.5 py-1 font-sans text-xs font-semibold"
-                                x-bind:class="row.is_active ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-line bg-canvas text-muted'"
-                                x-text="row.is_active ? 'Aktif' : 'Nonaktif'"
+                                x-bind:class="row.is_blacklisted
+                                    ? 'border-red-200 bg-red-50 text-red-700'
+                                    : (row.is_active ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-line bg-canvas text-muted')"
+                                x-text="row.is_blacklisted ? 'Blacklist' : (row.is_active ? 'Aktif' : 'Nonaktif')"
                             ></span>
                         </td>
                         <td class="whitespace-nowrap px-4 py-4 text-right">
@@ -298,7 +302,7 @@
                     <div class="grid gap-4 sm:grid-cols-2">
                         <x-input name="name" label="Nama lengkap" x-model="form.name" placeholder="Nama sesuai KTP" required />
                         <x-input name="nik" label="NIK" x-model="form.nik" maxlength="16" placeholder="16 digit angka" mono required />
-                        <x-input name="email" type="email" label="Email" x-model="form.email" placeholder="nama@email.com" required />
+                        <x-input name="email" type="email" label="Email (opsional)" x-model="form.email" placeholder="nama@email.com" />
                         <x-input name="phone" type="tel" label="No. HP" x-model="form.phone" maxlength="14" placeholder="08xxxxxxxxxx" mono required />
                         <div class="sm:col-span-2">
                             <label for="customer_address" class="mb-1.5 block text-sm font-medium text-ink">Alamat <span class="text-brand-orange">*</span></label>
@@ -312,15 +316,15 @@
                                 class="block w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 font-sans text-sm text-ink shadow-sm placeholder:text-muted/60 transition focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
                             ></textarea>
                         </div>
-                        <x-input
-                            name="password"
-                            type="password"
-                            label="Password"
-                            x-model="form.password"
-                            placeholder="Minimal 8 karakter"
-                            hint="Kosongkan saat edit jika tidak ingin mengubah password."
-                            class="sm:col-span-2"
-                        />
+                        <div class="sm:col-span-2" x-show="formMode === 'edit'" x-cloak>
+                            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-red-200 bg-red-50/70 px-4 py-3">
+                                <input type="checkbox" name="is_blacklisted" x-model="form.is_blacklisted" class="mt-0.5 h-4 w-4 rounded border-red-300 text-red-600 focus:ring-red-500">
+                                <span>
+                                    <span class="block font-sans text-sm font-semibold text-red-800">Tandai Nasabah Blacklist</span>
+                                    <span class="block font-sans text-xs text-red-700">Nasabah yang masuk blacklist tidak dapat mengajukan gadai baru di outlet.</span>
+                                </span>
+                            </label>
+                        </div>
                     </div>
 
                     <div class="mt-6 flex flex-col-reverse gap-2 border-t border-line pt-5 sm:flex-row sm:justify-end">
