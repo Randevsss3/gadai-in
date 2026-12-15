@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', 'Gadai-In — Layanan Gadai Cepat, Aman, dan Terpercaya')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/gadai-in-logo.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,9 +19,11 @@
         <header class="sticky top-0 z-30 border-b border-line/80 bg-canvas/90 backdrop-blur">
             <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
                 <a href="{{ url('/') }}" class="flex items-center gap-2.5">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-brand-navy">
-                        <span class="h-3.5 w-3.5 rounded-full bg-brand-orange"></span>
-                    </span>
+                    <img
+                        src="{{ asset('images/gadai-in-logo.png') }}"
+                        alt="Logo Gadai-In"
+                        class="h-10 w-10 rounded-xl bg-white p-0.5 object-contain shadow-sm ring-1 ring-line"
+                    >
                     <span class="font-display text-lg font-semibold tracking-tight text-brand-navy">Gadai-In</span>
                 </a>
 
@@ -69,9 +72,11 @@
             <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-8">
                 <div class="space-y-4">
                     <div class="flex items-center gap-2.5">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-brand-yellow">
-                            <span class="h-3.5 w-3.5 rounded-full bg-brand-yellow"></span>
-                        </span>
+                        <img
+                            src="{{ asset('images/gadai-in-logo.png') }}"
+                            alt="Logo Gadai-In"
+                            class="h-10 w-10 rounded-xl bg-white p-0.5 object-contain shadow-sm"
+                        >
                         <span class="font-display text-lg font-semibold text-brand-yellow">Gadai-In</span>
                     </div>
                     <p class="max-w-sm font-sans text-sm leading-relaxed text-white/65">

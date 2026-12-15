@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>Login Admin — Gadai-In</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/gadai-in-logo.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,19 +21,21 @@
 
         <div class="relative w-full max-w-md">
             <a href="{{ url('/') }}" class="mx-auto mb-6 flex w-fit items-center gap-2.5">
-                <span class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-brand-navy">
-                    <span class="h-4 w-4 rounded-full bg-brand-navy"></span>
-                </span>
+                <img
+                    src="{{ asset('images/gadai-in-logo.png') }}"
+                    alt="Logo Gadai-In"
+                    class="h-11 w-11 rounded-xl bg-white p-0.5 object-contain shadow-sm ring-1 ring-line"
+                >
                 <span class="font-display text-xl font-semibold tracking-tight text-brand-navy">Gadai-In</span>
             </a>
 
             <div class="overflow-hidden rounded-2xl border border-line border-t-4 border-t-brand-yellow bg-surface shadow-card">
                 <div class="p-7 sm:p-9">
                     <div class="text-center">
-                        <p class="inline-flex items-center gap-1.5 rounded-full border border-brand-navy/15 bg-brand-navy/5 px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-navy">
+                        <!-- <p class="inline-flex items-center gap-1.5 rounded-full border border-brand-navy/15 bg-brand-navy/5 px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-navy">
                             <span class="h-1.5 w-1.5 rounded-full bg-brand-yellow"></span>
                             Panel Admin
-                        </p>
+                        </p> -->
                         <h1 class="mt-4 font-display text-2xl font-bold tracking-tight text-ink">Login Admin</h1>
                         <p class="mt-2 font-sans text-sm leading-relaxed text-muted">
                             Masuk untuk mengelola data nasabah, taksiran barang, surat gadai, dan monitoring jatuh tempo.

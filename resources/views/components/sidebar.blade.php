@@ -47,9 +47,11 @@
 >
     <div class="flex h-16 items-center justify-between gap-2 px-5">
         <a href="{{ url('/') }}" class="flex items-center gap-2.5">
-            <span class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-brand-yellow">
-                <span class="h-3.5 w-3.5 rounded-full bg-brand-yellow"></span>
-            </span>
+            <img
+                src="{{ asset('images/gadai-in-logo.png') }}"
+                alt="Logo Gadai-In"
+                class="h-10 w-10 rounded-xl bg-white p-0.5 object-contain shadow-sm"
+            >
             <span class="font-display text-lg font-semibold tracking-tight text-brand-yellow">Gadai-In</span>
         </a>
 
